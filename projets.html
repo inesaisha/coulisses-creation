@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets &mdash; Coulisses &amp; Cr&eacute;ation</title>
+    <meta name="description" content="Nos réalisations : festivals, plateaux TV, stands d'exposition, événements corporate. Découvrez nos projets en scénographie et construction de décors.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Satisfy&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Letteria Pro';
+            src: url('LetteriaPro.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --black: #1A1A1A;
+            --copper: #af4c0f;
+            --copper-light: #c45e1f;
+            --nude: #E0CFC9;
+            --nude-light: #F0E8E5;
+            --nude-pale: #F7F2F0;
+            --white: #FFFFFF;
+            --gray: #6B6B6B;
+            --gray-light: #9A9A9A;
+            --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+            --font-script: 'Letteria Pro', 'Satisfy', cursive;
+            --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-body);
+            color: var(--black);
+            background: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 80px;
+        }
+        @media (max-width: 768px) { .container { padding: 0 24px; } }
+
+        /* Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ---- NAV ---- */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 12px 0;
+            background: var(--white);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .nav-logo-img {
+            height: 135px;
+            width: auto;
+        }
+        @media (max-width: 768px) { .nav-logo-img { height: 66px; } }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            align-items: center;
+        }
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--black);
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1.5px;
+            background: var(--copper);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active::after { width: 100%; }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            background: none;
+            border: none;
+        }
+        .nav-hamburger span {
+            display: block; width: 24px; height: 1.5px;
+            background: var(--black);
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: var(--white);
+                justify-content: center;
+                align-items: center;
+                gap: 32px;
+                z-index: 999;
+            }
+            .nav-links.open a { font-size: 20px; }
+        }
+
+        /* ---- PAGE HEADER ---- */
+        .page-header {
+            padding-top: 200px;
+            padding-bottom: 64px;
+            background: var(--nude-pale);
+        }
+        @media (max-width: 768px) { .page-header { padding-top: 140px; } }
+
+        .page-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(48px, 6vw, 72px);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--black);
+            line-height: 1.1;
+        }
+        .page-title-accent {
+            display: block;
+            font-family: var(--font-script);
+            font-weight: normal;
+            font-size: clamp(28px, 4vw, 44px);
+            color: var(--copper);
+            text-transform: none;
+            letter-spacing: 0;
+            margin-top: -4px;
+        }
+        .page-subtitle {
+            font-family: var(--font-body);
+            font-size: 17px;
+            color: var(--gray);
+            font-weight: 300;
+            margin-top: 16px;
+            max-width: 560px;
+        }
+
+        /* ---- FILTERS ---- */
+        .filters-bar {
+            background: var(--white);
+            padding: 32px 0;
+            border-bottom: 1px solid var(--nude);
+            position: sticky;
+            top: 159px;
+            z-index: 100;
+        }
+        @media (max-width: 768px) { .filters-bar { top: 90px; } }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            border: 1px solid var(--nude);
+            background: transparent;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--black);
+            border-color: var(--black);
+            color: var(--white);
+        }
+        .filter-count {
+            margin-left: 24px;
+            font-size: 13px;
+            color: var(--gray-light);
+            font-weight: 300;
+            align-self: center;
+        }
+
+        /* ---- PROJECTS GRID ---- */
+        .projects-section {
+            padding: 64px 0 120px;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+        @media (max-width: 768px) {
+            .projects-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--white);
+            border: 1px solid var(--nude-light);
+            transition: border-color 0.4s, box-shadow 0.4s;
+        }
+        .project-card:hover {
+            border-color: var(--copper);
+            box-shadow: 0 16px 48px rgba(175,76,15,0.08);
+        }
+        .project-card.featured {
+            grid-column: 1 / -1;
+        }
+        .project-card-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3 / 2;
+        }
+        .project-card.featured .project-card-image {
+            aspect-ratio: 21 / 9;
+        }
+        .project-card-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .project-card:hover .project-card-image img {
+            transform: scale(1.05);
+        }
+        .project-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(26,26,26,0.7) 0%, rgba(26,26,26,0) 50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            display: flex;
+            align-items: flex-end;
+            padding: 32px;
+        }
+        .project-card:hover .project-card-overlay { opacity: 1; }
+        .project-card-overlay-text {
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .project-card-overlay-text svg { width: 14px; height: 14px; }
+
+        .project-card-info { padding: 24px 28px; }
+        .project-card-type {
+            font-family: var(--font-body);
+            font-size: 11px; font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: 8px;
+        }
+        .project-card-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--black);
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+        .project-card-meta {
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--gray-light);
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+        .project-card-excerpt {
+            font-family: var(--font-body);
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 300;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .project-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 0 28px 24px;
+        }
+        .tag {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            background: var(--nude-pale);
+            color: var(--gray);
+        }
+
+        /* ---- PROJECT DETAIL ---- */
+        .project-detail {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: var(--white);
+            overflow-y: auto;
+        }
+        .project-detail.open { display: block; }
+
+        .project-detail-close {
+            position: fixed;
+            top: 24px; right: 24px;
+            z-index: 2001;
+            width: 48px; height: 48px;
+            background: var(--black);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        .project-detail-close:hover { background: var(--copper); }
+        .project-detail-close svg { width: 20px; height: 20px; color: var(--white); }
+
+        .project-detail-hero {
+            width: 100%; height: 70vh;
+            position: relative; overflow: hidden;
+        }
+        .project-detail-hero img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .project-detail-hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(0deg, rgba(26,26,26,0.7) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 64px 80px;
+        }
+        @media (max-width: 768px) {
+            .project-detail-hero-overlay { padding: 32px 24px; }
+            .project-detail-hero { height: 50vh; }
+        }
+        .project-detail-hero-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: clamp(36px, 5vw, 64px);
+            color: var(--white);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+        .project-detail-body {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 64px 80px 120px;
+        }
+        @media (max-width: 768px) { .project-detail-body { padding: 40px 24px 80px; } }
+
+        .project-detail-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid var(--nude);
+            margin-bottom: 48px;
+        }
+        @media (max-width: 768px) { .project-detail-meta { grid-template-columns: repeat(2, 1fr); } }
+
+        .project-detail-meta-label {
+            font-size: 11px; font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gray-light);
+            margin-bottom: 6px;
+        }
+        .project-detail-meta-value {
+            font-size: 16px;
+            color: var(--black);
+            font-weight: 400;
+        }
+        .project-detail-description {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 64px;
+            margin-bottom: 64px;
+        }
+        @media (max-width: 768px) { .project-detail-description { grid-template-columns: 1fr; gap: 40px; } }
+
+        .project-detail-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--gray);
+            font-weight: 300;
+        }
+        .project-detail-text p { margin-bottom: 20px; }
+
+        .project-detail-sidebar h4 {
+            font-family: var(--font-body);
+            font-size: 11px; font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: 12px;
+            margin-top: 32px;
+        }
+        .project-detail-sidebar h4:first-child { margin-top: 0; }
+        .project-detail-sidebar ul {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .project-detail-sidebar li {
+            font-size: 14px;
+            color: var(--black);
+            font-weight: 400;
+            padding-left: 16px;
+            position: relative;
+        }
+        .project-detail-sidebar li::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 8px;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--nude);
+        }
+        .project-detail-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        .project-detail-gallery img {
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            cursor: zoom-in;
+        }
+        .project-detail-gallery img:first-child {
+            grid-column: 1 / -1;
+            aspect-ratio: 21/9;
+        }
+
+        /* ---- NAV PROJET (prev/next) ---- */
+        .project-nav {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 48px;
+            border-top: 1px solid var(--nude);
+        }
+        .project-nav a {
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        .project-nav a:hover { color: var(--copper); }
+        .project-nav svg { width: 16px; height: 16px; }
+
+        /* ---- LIGHTBOX ---- */
+        .lightbox {
+            display: none;
+            position: fixed; inset: 0;
+            z-index: 3000;
+            background: rgba(0,0,0,0.92);
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        /* ---- FOOTER ---- */
+        .footer {
+            background: var(--black);
+            padding: 64px 0 32px;
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .footer-logo-img {
+            height: 40px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+        .footer-links a {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            letter-spacing: 0.04em;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--copper-light); }
+        .footer-bottom {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-copyright {
+            font-size: 12px;
+            color: rgba(255,255,255,0.25);
+            font-weight: 300;
+        }
+        .footer-locale {
+            font-size: 12px;
+            color: rgba(255,255,255,0.25);
+            display: flex;
+            gap: 16px;
+        }
+        .footer-locale a { color: rgba(255,255,255,0.4); transition: color 0.3s; }
+        .footer-locale a.active, .footer-locale a:hover { color: var(--copper-light); }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo">
+                <img src="logo-clean.png" alt="Coulisses &amp; Cr&eacute;ation" class="nav-logo-img">
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="projets.html" class="active">Projets</a>
+                <a href="index.html#services">Services</a>
+                <a href="apropos.html">&Agrave; propos</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title reveal">
+                Nos projets
+                <span class="page-title-accent">r&eacute;alisations</span>
+            </h1>
+            <p class="page-subtitle reveal">Festivals, plateaux TV, &eacute;v&eacute;nements corporate, stands d'exposition &mdash; d&eacute;couvrez une s&eacute;lection de nos r&eacute;alisations.</p>
+        </div>
+    </section>
+
+    <!-- FILTERS -->
+    <div class="filters-bar">
+        <div class="container" style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="festival">Festivals</button>
+                <button class="filter-btn" data-filter="tv">Plateaux TV</button>
+                <button class="filter-btn" data-filter="corporate">Corporate</button>
+                <button class="filter-btn" data-filter="stand">Stands</button>
+            </div>
+            <span class="filter-count" id="filterCount">13 projets</span>
+        </div>
+    </div>
+
+    <!-- PROJECTS GRID -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="projects-grid" id="projectsGrid">
+
+                <!-- 1 — Assises du Tourisme - F&egrave;s -->
+                <div class="project-card reveal" data-category="corporate" data-project="assises-fes">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/assises-fes/700/467" alt="Assises du Tourisme - F&egrave;s" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Corporate</div>
+                        <div class="project-card-title">Assises du Tourisme &mdash; F&egrave;s</div>
+                        <div class="project-card-meta">2007 &middot; F&egrave;s, Maroc</div>
+                        <div class="project-card-excerpt">Place Bab Boujloud, 1000 m&sup2;. Exposition multith&eacute;matique avec grands murs de s&eacute;paration, int&eacute;gration d'objets, d&eacute;cor habitat et sauna Beldi.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">F&egrave;s</span>
+                        <span class="tag">Tourisme</span>
+                        <span class="tag">1000 m&sup2;</span>
+                    </div>
+                </div>
+
+                <!-- 2 — Forum &Eacute;conomique Mondial de Davos (featured) -->
+                <div class="project-card reveal" data-category="corporate" data-project="davos">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/davos-forum/700/467" alt="Forum &Eacute;conomique Mondial de Davos" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Corporate</div>
+                        <div class="project-card-title">Forum &Eacute;conomique Mondial de Davos</div>
+                        <div class="project-card-meta">2009 &middot; Davos, Suisse</div>
+                        <div class="project-card-excerpt">Soir&eacute;e de cl&ocirc;ture du Forum quand le Maroc &eacute;tait &agrave; l'honneur. 2500 m&sup2; de d&eacute;cors en collaboration avec Publicis Live. Spectacle m&ecirc;lant chants arabes, berb&egrave;res, jud&eacute;o-marocains et sahraouis.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">Davos</span>
+                        <span class="tag">Publicis Live</span>
+                        <span class="tag">2500 m&sup2;</span>
+                        <span class="tag">International</span>
+                    </div>
+                </div>
+
+                <!-- 3 — Rawabits - Plateau TV RTM -->
+                <div class="project-card reveal" data-category="tv" data-project="rawabits">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/rawabits-rtm/700/467" alt="Rawabits - Plateau TV RTM" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Plateau TV</div>
+                        <div class="project-card-title">Rawabits &mdash; Plateau TV RTM</div>
+                        <div class="project-card-meta">2009 &middot; Maroc</div>
+                        <div class="project-card-excerpt">D&eacute;cor d'un jeu t&eacute;l&eacute;vis&eacute; sur RTM pour Ali'n productions. Sc&eacute;nographe M. Graziani bas&eacute; en France, travail &agrave; distance. Cyclo achemin&eacute; depuis la France.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">RTM</span>
+                        <span class="tag">Jeu TV</span>
+                        <span class="tag">Ali'n Productions</span>
+                    </div>
+                </div>
+
+                <!-- 4 — Tourn&eacute;e ONMT - 6 pays europ&eacute;ens -->
+                <div class="project-card reveal reveal-delay-1" data-category="stand" data-project="tournee-onmt">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/onmt-tournee/700/467" alt="Tourn&eacute;e ONMT - 6 pays europ&eacute;ens" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Stand</div>
+                        <div class="project-card-title">Tourn&eacute;e ONMT &mdash; 6 pays europ&eacute;ens</div>
+                        <div class="project-card-meta">2009 &middot; Europe</div>
+                        <div class="project-card-excerpt">D&eacute;cor pour 6 pays (France, Belgique, Angleterre, Espagne, Allemagne, Italie) en 2 semaines. &Eacute;quipe mobilis&eacute;e dans chaque pays.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">ONMT</span>
+                        <span class="tag">6 pays</span>
+                        <span class="tag">2 semaines</span>
+                    </div>
+                </div>
+
+                <!-- 5 — Candidature CAN - Mur itin&eacute;rant -->
+                <div class="project-card reveal" data-category="corporate" data-project="candidature-can">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/can-mur/700/467" alt="Candidature CAN - Mur itin&eacute;rant" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Corporate</div>
+                        <div class="project-card-title">Candidature CAN &mdash; Mur itin&eacute;rant</div>
+                        <div class="project-card-meta">2010 &middot; Maroc</div>
+                        <div class="project-card-excerpt">Mur itin&eacute;rant pour candidature du Maroc &agrave; la CAN 2015. Toile d&eacute;roulante avec empreintes de mains des citoyens. Conception, r&eacute;alisation et logistique en 4 jours.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">CAN</span>
+                        <span class="tag">Itin&eacute;rant</span>
+                        <span class="tag">4 jours</span>
+                    </div>
+                </div>
+
+                <!-- 6 — Exposition Min'Yadina - FEA -->
+                <div class="project-card reveal reveal-delay-1" data-category="stand" data-project="min-yadina">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/minyadina-fea/700/467" alt="Exposition Min'Yadina - FEA" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Stand</div>
+                        <div class="project-card-title">Exposition Min'Yadina &mdash; FEA</div>
+                        <div class="project-card-meta">2011 &middot; Marrakech, Maroc</div>
+                        <div class="project-card-excerpt">Dar Rhizlane, Marrakech. 40 entreprises artisanales. Supports et pr&eacute;sentoirs pour valoriser les cr&eacute;ations artisanales &agrave; forte valeur culturelle.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">Artisanat</span>
+                        <span class="tag">Marrakech</span>
+                        <span class="tag">FEA</span>
+                    </div>
+                </div>
+
+                <!-- 7 — Inauguration Al Mazar - Marrakech -->
+                <div class="project-card reveal" data-category="corporate" data-project="al-mazar">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/almazar-parade/700/467" alt="Inauguration Al Mazar - Marrakech" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Corporate</div>
+                        <div class="project-card-title">Inauguration Al Mazar &mdash; Marrakech</div>
+                        <div class="project-card-meta">2011 &middot; Marrakech, Maroc</div>
+                        <div class="project-card-excerpt">Parade g&eacute;ante avec chars th&eacute;matiques. R&eacute;alisation en polystyr&egrave;ne et trompe-l'&oelig;il. D&eacute;fis : s&eacute;curit&eacute; performers, solidit&eacute; chars, traction v&eacute;hicules.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">Parade</span>
+                        <span class="tag">Chars</span>
+                        <span class="tag">Marrakech</span>
+                    </div>
+                </div>
+
+                <!-- 8 — Festival Mawazine (featured) -->
+                <div class="project-card reveal" data-category="festival" data-project="mawazine">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/mawazine-fest/700/467" alt="Festival Mawazine" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Festival</div>
+                        <div class="project-card-title">Festival Mawazine</div>
+                        <div class="project-card-meta">Depuis 2011 &middot; Rabat, Maroc</div>
+                        <div class="project-card-excerpt">D&eacute;cors sc&eacute;niques, palissades et sorties de secours pour 4 sc&egrave;nes principales (OLM Souissi, Bouregreg, Nahda, Sal&eacute;). 2,5 millions de spectateurs en 2013.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">Mawazine</span>
+                        <span class="tag">4 sc&egrave;nes</span>
+                        <span class="tag">Depuis 2011</span>
+                    </div>
+                </div>
+
+                <!-- 9 — Festival International du Film de Marrakech (featured) -->
+                <div class="project-card reveal" data-category="festival" data-project="fifm">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/fifm-marrakech/700/467" alt="Festival International du Film de Marrakech" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Festival</div>
+                        <div class="project-card-title">Festival International du Film de Marrakech</div>
+                        <div class="project-card-meta">2011 &agrave; 2025 &middot; Marrakech, Maroc</div>
+                        <div class="project-card-excerpt">D&eacute;cors sur 7 sites : Place Jemaa el-Fna, Avenue Mohammed VI, Avenue Moulay El Hassan, Le Colis&eacute;e, L'a&eacute;roport, Le Th&eacute;&acirc;tre Royal, Le Palais des Congr&egrave;s.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">FIFM</span>
+                        <span class="tag">7 sites</span>
+                        <span class="tag">2011 &agrave; 2025</span>
+                    </div>
+                </div>
+
+                <!-- 10 — COP 22 - Marrakech -->
+                <div class="project-card reveal" data-category="corporate" data-project="cop22">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/cop22-marrakech/700/467" alt="COP 22 - Marrakech" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Corporate</div>
+                        <div class="project-card-title">COP 22 &mdash; Marrakech</div>
+                        <div class="project-card-meta">2016 &middot; Marrakech, Maroc</div>
+                        <div class="project-card-excerpt">Fabrication de pavillons en zone internationale (Indon&eacute;sie &amp; Tha&iuml;lande). 22&egrave;me conf&eacute;rence des Nations Unies sur le climat. 197 pays pr&eacute;sents.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">COP 22</span>
+                        <span class="tag">ONU</span>
+                        <span class="tag">International</span>
+                    </div>
+                </div>
+
+                <!-- 11 — Soirée étudiante Université Aboul Kassi -->
+                <div class="project-card reveal" data-category="corporate" data-project="univ-aboulkassi">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/univ-soiree/700/467" alt="Soirée Université Aboul Kassi" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Corporate</div>
+                        <div class="project-card-title">Soir&eacute;e Universit&eacute; Aboul Kassi</div>
+                        <div class="project-card-meta">2018 &middot; Casablanca, Maroc</div>
+                        <div class="project-card-excerpt">Soir&eacute;e &eacute;tudiante de l'Universit&eacute; de m&eacute;decine Cheikh Zaied. Sc&egrave;ne musicale, r&eacute;gie, s&eacute;curit&eacute;, gestion des flux, logistique et signal&eacute;tique.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">M&eacute;decine</span>
+                        <span class="tag">Sc&egrave;ne</span>
+                        <span class="tag">R&eacute;gie</span>
+                    </div>
+                </div>
+
+                <!-- 12 — Stands & Salons -->
+                <div class="project-card reveal reveal-delay-1" data-category="stand" data-project="stands-salons">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/stands-salons/700/467" alt="Stands et Salons" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Stand</div>
+                        <div class="project-card-title">Stands &amp; Salons professionnels</div>
+                        <div class="project-card-meta">Depuis 2007 &middot; Maroc</div>
+                        <div class="project-card-excerpt">Conception et construction de stands cl&eacute; en main : Forces Auxiliaires, Police Nationale, Salon de l'Agriculture, Salon du Cheval &agrave; El Jadida, Maroc Export &agrave; Mekn&egrave;s.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">Forces Auxiliaires</span>
+                        <span class="tag">Salon du Cheval</span>
+                        <span class="tag">El Jadida</span>
+                    </div>
+                </div>
+
+                <!-- 13 — Émissions TV -->
+                <div class="project-card reveal" data-category="tv" data-project="emissions-tv">
+                    <div class="project-card-image">
+                        <img src="https://picsum.photos/seed/chabab-tv/700/467" alt="Émissions TV" loading="lazy">
+                        <div class="project-card-overlay">
+                            <span class="project-card-overlay-text">Voir le projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </div>
+                    </div>
+                    <div class="project-card-info">
+                        <div class="project-card-type">Plateau TV</div>
+                        <div class="project-card-title">&Eacute;missions TV &mdash; RTM</div>
+                        <div class="project-card-meta">2009 &middot; Casablanca, Maroc</div>
+                        <div class="project-card-excerpt">D&eacute;cors de plateaux TV pour Rawabits et Chabab fi al Wajiha sur RTM. Collaboration avec Ali'n Productions et le sc&eacute;nographe M. Graziani.</div>
+                    </div>
+                    <div class="project-card-tags">
+                        <span class="tag">Rawabits</span>
+                        <span class="tag">Chabab fi al Wajiha</span>
+                        <span class="tag">RTM</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <img src="logo-clean.png" alt="Coulisses &amp; Cr&eacute;ation" class="footer-logo-img">
+                </div>
+                <div class="footer-links">
+                    <a href="projets.html">Projets</a>
+                    <a href="index.html#apropos">&Agrave; propos</a>
+                    <a href="index.html#services">Services</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">&copy; 2026 Coulisses &amp; Cr&eacute;ation. Tous droits r&eacute;serv&eacute;s.</div>
+                <div class="footer-locale">
+                    <a href="#" class="active">FR</a>
+                    <a href="#">EN</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div class="project-detail" id="projectDetail">
+        <button class="project-detail-close" id="projectDetailClose" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="project-detail-hero">
+            <img id="detailHeroImg" src="" alt="">
+            <div class="project-detail-hero-overlay">
+                <h1 class="project-detail-hero-title" id="detailTitle"></h1>
+            </div>
+        </div>
+        <div class="project-detail-body">
+            <div class="project-detail-meta" id="detailMeta"></div>
+            <div class="project-detail-description">
+                <div class="project-detail-text" id="detailText"></div>
+                <div class="project-detail-sidebar" id="detailSidebar"></div>
+            </div>
+            <div class="project-detail-gallery" id="detailGallery"></div>
+            <div class="project-nav" id="projectNav"></div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <script>
+        // Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Hamburger
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // Filters
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const filterCount = document.getElementById('filterCount');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                let count = 0;
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = '';
+                        count++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                filterCount.textContent = count + ' projet' + (count > 1 ? 's' : '');
+            });
+        });
+
+        // Project data
+        const projectKeys = ['assises-fes','davos','rawabits','tournee-onmt','candidature-can','min-yadina','al-mazar','mawazine','fifm','cop22','univ-aboulkassi','stands-salons','emissions-tv'];
+        const projectData = {
+            'assises-fes': {
+                title: 'Assises du Tourisme \u2014 F\u00e8s',
+                img: 'https://picsum.photos/seed/assises-fes/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2007' },
+                    { label: 'Lieu', value: 'F\u00e8s, Maroc' },
+                    { label: 'Type', value: 'Corporate' },
+                    { label: 'Surface', value: '1000 m\u00b2' }
+                ],
+                text: `<p>Les Assises du Tourisme de F\u00e8s se sont tenues sur la mythique Place Bab Boujloud. Nous avons con\u00e7u et r\u00e9alis\u00e9 une exposition multith\u00e9matique de 1000 m\u00b2 avec de grands murs de s\u00e9paration cr\u00e9ant des univers distincts.</p><p>Le projet int\u00e9grait des objets artisanaux, un d\u00e9cor habitat reconstitu\u00e9 et un sauna Beldi traditionnel \u2014 une immersion compl\u00e8te dans l'art de vivre marocain au service de la promotion touristique.</p>`,
+                sidebar: {
+                    'Sp\u00e9cificit\u00e9s': ['Exposition multith\u00e9matique', 'Grands murs de s\u00e9paration', 'Int\u00e9gration d\'objets artisanaux', 'D\u00e9cor habitat et sauna Beldi'],
+                    'Chiffres': ['1000 m\u00b2', 'Place Bab Boujloud']
+                },
+                gallery: ['https://picsum.photos/seed/afes1/1400/600','https://picsum.photos/seed/afes2/700/467','https://picsum.photos/seed/afes3/700/467']
+            },
+            davos: {
+                title: 'Forum \u00c9conomique Mondial de Davos',
+                img: 'https://picsum.photos/seed/davos-forum/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2009' },
+                    { label: 'Lieu', value: 'Davos, Suisse' },
+                    { label: 'Type', value: 'Corporate' },
+                    { label: 'Surface', value: '2500 m\u00b2' }
+                ],
+                text: `<p>Soir\u00e9e de cl\u00f4ture du Forum \u00e9conomique mondial quand le Maroc \u00e9tait \u00e0 l'honneur. Un projet d'envergure internationale : 2500 m\u00b2 de d\u00e9cors r\u00e9alis\u00e9s en collaboration avec Publicis Live.</p><p>La coordination a n\u00e9cessit\u00e9 une fabrication au Maroc et un montage en Suisse, avec des contraintes s\u00e9curitaires majeures li\u00e9es \u00e0 la pr\u00e9sence de chefs d'\u00c9tat. Les semi-remorques \u00e9tant interdits en station, toute la logistique a d\u00fb \u00eatre repens\u00e9e.</p><p>Le spectacle m\u00ealait chants arabes, berb\u00e8res, jud\u00e9o-marocains et sahraouis avec des artistes comme les Gnawas, Oum et Mazagan.</p>`,
+                sidebar: {
+                    'Collaboration': ['Publicis Live', 'Fabrication au Maroc', 'Montage en Suisse'],
+                    'D\u00e9fis': ['Contraintes s\u00e9curitaires (chefs d\'\u00c9tat)', 'Semi-remorques interdits en station', 'Coordination internationale'],
+                    'Spectacle': ['Chants arabes et berb\u00e8res', 'Chants jud\u00e9o-marocains et sahraouis', 'Gnawas, Oum, Mazagan'],
+                    'Chiffres': ['2500 m\u00b2 de d\u00e9cors']
+                },
+                gallery: ['https://picsum.photos/seed/davos1/1400/600','https://picsum.photos/seed/davos2/700/467','https://picsum.photos/seed/davos3/700/467','https://picsum.photos/seed/davos4/700/467','https://picsum.photos/seed/davos5/700/467']
+            },
+            rawabits: {
+                title: 'Rawabits \u2014 Plateau TV RTM',
+                img: 'https://picsum.photos/seed/rawabits-rtm/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2009' },
+                    { label: 'Cha\u00eene', value: 'RTM' },
+                    { label: 'Type', value: 'Plateau TV' },
+                    { label: 'Production', value: 'Ali\'n Productions' }
+                ],
+                text: `<p>D\u00e9cor d'un jeu t\u00e9l\u00e9vis\u00e9 diffus\u00e9 sur RTM, r\u00e9alis\u00e9 pour Ali'n productions. Le sc\u00e9nographe M. Graziani, bas\u00e9 en France, a travaill\u00e9 \u00e0 distance avec nos \u00e9quipes au Maroc.</p><p>Le cyclorama a \u00e9t\u00e9 achemin\u00e9 depuis la France, n\u00e9cessitant une coordination logistique internationale pour un plateau aux standards europ\u00e9ens.</p>`,
+                sidebar: {
+                    'Sp\u00e9cificit\u00e9s': ['Sc\u00e9nographe M. Graziani (France)', 'Travail \u00e0 distance', 'Cyclo import\u00e9 de France'],
+                    'Production': ['Ali\'n Productions', 'Diffusion RTM']
+                },
+                gallery: ['https://picsum.photos/seed/rawab1/1400/600','https://picsum.photos/seed/rawab2/700/467','https://picsum.photos/seed/rawab3/700/467']
+            },
+            'tournee-onmt': {
+                title: 'Tourn\u00e9e ONMT \u2014 6 pays europ\u00e9ens',
+                img: 'https://picsum.photos/seed/onmt-tournee/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2009' },
+                    { label: 'Lieu', value: '6 pays europ\u00e9ens' },
+                    { label: 'Type', value: 'Stand' },
+                    { label: 'Dur\u00e9e', value: '2 semaines' }
+                ],
+                text: `<p>D\u00e9cors pour la tourn\u00e9e europ\u00e9enne de l'Office National Marocain du Tourisme, couvrant 6 pays en seulement 2 semaines : France, Belgique, Angleterre, Espagne, Allemagne et Italie.</p><p>Une \u00e9quipe a \u00e9t\u00e9 mobilis\u00e9e dans chaque pays pour assurer le montage et le d\u00e9montage. Les mat\u00e9riaux ont \u00e9t\u00e9 sp\u00e9cifiquement choisis pour ne pas n\u00e9cessiter de traitement particulier, facilitant le passage des fronti\u00e8res.</p>`,
+                sidebar: {
+                    'Pays': ['France', 'Belgique', 'Angleterre', 'Espagne', 'Allemagne', 'Italie'],
+                    'D\u00e9fis': ['6 pays en 2 semaines', '\u00c9quipe dans chaque pays', 'Mat\u00e9riaux sans traitement sp\u00e9cifique'],
+                    'Client': ['ONMT']
+                },
+                gallery: ['https://picsum.photos/seed/onmt1/1400/600','https://picsum.photos/seed/onmt2/700/467','https://picsum.photos/seed/onmt3/700/467']
+            },
+            'candidature-can': {
+                title: 'Candidature CAN \u2014 Mur itin\u00e9rant',
+                img: 'https://picsum.photos/seed/can-mur/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2010' },
+                    { label: 'Lieu', value: 'Maroc (tourn\u00e9e nationale)' },
+                    { label: 'Type', value: 'Corporate' },
+                    { label: 'D\u00e9lai', value: '4 jours' }
+                ],
+                text: `<p>Mur itin\u00e9rant cr\u00e9\u00e9 pour soutenir la candidature du Maroc \u00e0 la Coupe d'Afrique des Nations 2015. Le dispositif comprenait une toile d\u00e9roulante sur laquelle les citoyens pouvaient laisser leurs empreintes de mains en signe de soutien.</p><p>Le mur a parcouru les grandes villes du Maroc avant l'inauguration du stade de Marrakech. L'ensemble du projet \u2014 conception, r\u00e9alisation et logistique \u2014 a \u00e9t\u00e9 livr\u00e9 en seulement 4 jours.</p>`,
+                sidebar: {
+                    'Concept': ['Toile d\u00e9roulante interactive', 'Empreintes de mains des citoyens', 'Tourn\u00e9e des grandes villes'],
+                    'D\u00e9fis': ['Conception + r\u00e9alisation + logistique en 4 jours', 'Inauguration du stade de Marrakech'],
+                    'Client': ['Candidature CAN 2015']
+                },
+                gallery: ['https://picsum.photos/seed/can1/1400/600','https://picsum.photos/seed/can2/700/467','https://picsum.photos/seed/can3/700/467']
+            },
+            'min-yadina': {
+                title: 'Exposition Min\'Yadina \u2014 FEA',
+                img: 'https://picsum.photos/seed/minyadina-fea/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2011' },
+                    { label: 'Lieu', value: 'Dar Rhizlane, Marrakech' },
+                    { label: 'Type', value: 'Stand' },
+                    { label: 'Exposants', value: '40 entreprises' }
+                ],
+                text: `<p>Exposition organis\u00e9e au Dar Rhizlane \u00e0 Marrakech pour la F\u00e9d\u00e9ration des Entreprises d'Artisanat (FEA). Le projet a r\u00e9uni 40 entreprises artisanales marocaines.</p><p>Nous avons con\u00e7u et fabriqu\u00e9 des supports et pr\u00e9sentoirs sur mesure pour valoriser les cr\u00e9ations artisanales \u00e0 forte valeur culturelle, dans un \u00e9crin \u00e0 la hauteur de l'excellence de l'artisanat marocain.</p>`,
+                sidebar: {
+                    'Sp\u00e9cificit\u00e9s': ['40 entreprises artisanales', 'Supports et pr\u00e9sentoirs sur mesure', 'Cr\u00e9ations \u00e0 forte valeur culturelle'],
+                    'Lieu': ['Dar Rhizlane, Marrakech'],
+                    'Client': ['FEA']
+                },
+                gallery: ['https://picsum.photos/seed/miny1/1400/600','https://picsum.photos/seed/miny2/700/467','https://picsum.photos/seed/miny3/700/467']
+            },
+            'al-mazar': {
+                title: 'Inauguration Al Mazar \u2014 Marrakech',
+                img: 'https://picsum.photos/seed/almazar-parade/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2011' },
+                    { label: 'Lieu', value: 'Marrakech, Maroc' },
+                    { label: 'Type', value: 'Corporate' },
+                    { label: 'Format', value: 'Parade g\u00e9ante' }
+                ],
+                text: `<p>Inauguration du centre commercial Al Mazar \u00e0 Marrakech avec une parade g\u00e9ante de chars th\u00e9matiques. Les chars ont \u00e9t\u00e9 r\u00e9alis\u00e9s en polystyr\u00e8ne sculpt\u00e9 et trompe-l'\u0153il pour cr\u00e9er des d\u00e9cors spectaculaires en mouvement.</p><p>Les d\u00e9fis techniques \u00e9taient multiples : assurer la s\u00e9curit\u00e9 des performers sur les chars, garantir la solidit\u00e9 des structures en d\u00e9placement, et g\u00e9rer la traction des v\u00e9hicules porteurs.</p>`,
+                sidebar: {
+                    'Techniques': ['Polystyr\u00e8ne sculpt\u00e9', 'Trompe-l\'\u0153il', 'Chars th\u00e9matiques'],
+                    'D\u00e9fis': ['S\u00e9curit\u00e9 des performers', 'Solidit\u00e9 des chars en mouvement', 'Traction des v\u00e9hicules'],
+                    'Format': ['Parade g\u00e9ante']
+                },
+                gallery: ['https://picsum.photos/seed/almz1/1400/600','https://picsum.photos/seed/almz2/700/467','https://picsum.photos/seed/almz3/700/467']
+            },
+            mawazine: {
+                title: 'Festival Mawazine',
+                img: 'https://picsum.photos/seed/mawazine-fest/1920/1080',
+                meta: [
+                    { label: 'Depuis', value: '2011' },
+                    { label: 'Lieu', value: 'Rabat, Maroc' },
+                    { label: 'Type', value: 'Festival' },
+                    { label: 'Sc\u00e8nes', value: '4 principales' }
+                ],
+                text: `<p>Depuis 2011, nous r\u00e9alisons les d\u00e9cors sc\u00e9niques, les palissades et les sorties de secours pour les 4 sc\u00e8nes principales du festival Mawazine : OLM Souissi, Bouregreg, Nahda et Sal\u00e9.</p><p>Mawazine est l'un des plus grands festivals de musique au monde. En 2013, il a accueilli 2,5 millions de spectateurs. Notre intervention couvre la sc\u00e9nographie, la s\u00e9curit\u00e9 des acc\u00e8s et l'habillage des sites.</p>`,
+                sidebar: {
+                    'Sc\u00e8nes': ['OLM Souissi', 'Bouregreg', 'Nahda', 'Sal\u00e9'],
+                    'Prestations': ['D\u00e9cors sc\u00e9niques', 'Palissades', 'Sorties de secours'],
+                    'Chiffres': ['4 sc\u00e8nes principales', '2,5 millions de spectateurs (2013)', 'Depuis 2011']
+                },
+                gallery: ['https://picsum.photos/seed/mawa1/1400/600','https://picsum.photos/seed/mawa2/700/467','https://picsum.photos/seed/mawa3/700/467','https://picsum.photos/seed/mawa4/700/467','https://picsum.photos/seed/mawa5/700/467']
+            },
+            fifm: {
+                title: 'Festival International du Film de Marrakech',
+                img: 'https://picsum.photos/seed/fifm-marrakech/1920/1080',
+                meta: [
+                    { label: 'P\u00e9riode', value: '2011 \u00e0 2025' },
+                    { label: 'Lieu', value: 'Marrakech, Maroc' },
+                    { label: 'Type', value: 'Festival' },
+                    { label: 'Sites', value: '7' }
+                ],
+                text: `<p>De 2011 \u00e0 2025, nous concevons et r\u00e9alisons les d\u00e9cors du Festival International du Film de Marrakech sur 7 sites \u00e0 travers la ville : Place Jemaa el-Fna, Avenue Mohammed VI, Avenue Moulay El Hassan, Le Colis\u00e9e, L'a\u00e9roport, Le Th\u00e9\u00e2tre Royal et Le Palais des Congr\u00e8s.</p><p>Chaque \u00e9dition n\u00e9cessite une coordination logistique complexe pour habiller simultan\u00e9ment ces 7 lieux embl\u00e9matiques de Marrakech, en respectant l'identit\u00e9 visuelle du festival et les contraintes sp\u00e9cifiques de chaque site.</p>`,
+                sidebar: {
+                    'Sites': ['Place Jemaa el-Fna', 'Avenue Mohammed VI', 'Avenue Moulay El Hassan', 'Le Colis\u00e9e', 'L\'a\u00e9roport', 'Le Th\u00e9\u00e2tre Royal', 'Le Palais des Congr\u00e8s'],
+                    'Chiffres': ['7 sites', '2011 \u00e0 2025']
+                },
+                gallery: ['https://picsum.photos/seed/fifm1/1400/600','https://picsum.photos/seed/fifm2/700/467','https://picsum.photos/seed/fifm3/700/467','https://picsum.photos/seed/fifm4/700/467','https://picsum.photos/seed/fifm5/700/467']
+            },
+            cop22: {
+                title: 'COP 22 \u2014 Marrakech',
+                img: 'https://picsum.photos/seed/cop22-marrakech/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2016' },
+                    { label: 'Lieu', value: 'Marrakech, Maroc' },
+                    { label: 'Type', value: 'Corporate' },
+                    { label: 'Envergure', value: '197 pays' }
+                ],
+                text: `<p>La COP 22, 22\u00e8me conf\u00e9rence des Nations Unies sur le climat, s'est tenue \u00e0 Marrakech en 2016 en pr\u00e9sence de 197 pays. Nous avons \u00e9t\u00e9 charg\u00e9s de la fabrication de pavillons en zone internationale, notamment ceux de l'Indon\u00e9sie et de la Tha\u00eflande.</p><p>Un projet d'envergure mondiale n\u00e9cessitant le respect de standards internationaux stricts et une coordination avec les \u00e9quipes des diff\u00e9rentes d\u00e9l\u00e9gations.</p>`,
+                sidebar: {
+                    'Pavillons': ['Indon\u00e9sie', 'Tha\u00eflande'],
+                    'Contexte': ['22\u00e8me conf\u00e9rence ONU sur le climat', '197 pays pr\u00e9sents', 'Zone internationale'],
+                    'Chiffres': ['197 pays', '2 pavillons internationaux']
+                },
+                gallery: ['https://picsum.photos/seed/cop1/1400/600','https://picsum.photos/seed/cop2/700/467','https://picsum.photos/seed/cop3/700/467']
+            },
+            'univ-aboulkassi': {
+                title: 'Soir\u00e9e Universit\u00e9 Aboul Kassi',
+                img: 'https://picsum.photos/seed/univ-soiree/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2018' },
+                    { label: 'Lieu', value: 'Casablanca, Maroc' },
+                    { label: 'Type', value: 'Corporate' },
+                    { label: 'Client', value: 'Universit\u00e9 Cheikh Zaied' }
+                ],
+                text: `<p>Soir\u00e9e \u00e9tudiante organis\u00e9e pour l'Universit\u00e9 de m\u00e9decine Cheikh Zaied (Universit\u00e9 Aboul Kassi). Une prise en charge compl\u00e8te de l'\u00e9v\u00e9nement couvrant l'ensemble des aspects techniques et logistiques.</p>`,
+                sidebar: {
+                    'Prestations': ['Sc\u00e8ne musicale (son, lumi\u00e8re)', 'R\u00e9gie', 'S\u00e9curit\u00e9', 'Gestion des flux', 'Logistique', 'Technique \u00e9v\u00e9nementielle', 'Signal\u00e9tique']
+                },
+                gallery: ['https://picsum.photos/seed/univ1/1400/600','https://picsum.photos/seed/univ2/700/467','https://picsum.photos/seed/univ3/700/467']
+            },
+            'stands-salons': {
+                title: 'Stands & Salons professionnels',
+                img: 'https://picsum.photos/seed/stands-salons/1920/1080',
+                meta: [
+                    { label: 'P\u00e9riode', value: 'Depuis 2007' },
+                    { label: 'Lieu', value: 'Maroc' },
+                    { label: 'Type', value: 'Stand' },
+                    { label: 'Format', value: 'Cl\u00e9 en main' }
+                ],
+                text: `<p>Conception, dessin et construction de stands cl\u00e9 en main pour salons professionnels. D'une surface vierge na\u00eet un stand \u00e0 votre mesure.</p><p>Parmi nos r\u00e9alisations : stands Forces Auxiliaires, Police Nationale, Spirale Verte, Salon de l'Agriculture, Salon du Cheval \u00e0 El Jadida, Maroc Export \u00e0 Mekn\u00e8s.</p>`,
+                sidebar: {
+                    'Clients': ['Forces Auxiliaires', 'Police Nationale', 'Spirale Verte', 'Salon de l\'Agriculture', 'Salon du Cheval (El Jadida)', 'Maroc Export (Mekn\u00e8s)'],
+                    'Approche': ['Conception sur mesure', 'Cl\u00e9 en main', 'Montage sur site']
+                },
+                gallery: ['https://picsum.photos/seed/stand1/1400/600','https://picsum.photos/seed/stand2/700/467','https://picsum.photos/seed/stand3/700/467']
+            },
+            'emissions-tv': {
+                title: '\u00c9missions TV \u2014 RTM',
+                img: 'https://picsum.photos/seed/chabab-tv/1920/1080',
+                meta: [
+                    { label: 'Ann\u00e9e', value: '2009' },
+                    { label: 'Cha\u00eene', value: 'RTM' },
+                    { label: 'Type', value: 'Plateau TV' },
+                    { label: 'Productions', value: 'Ali\'n Productions' }
+                ],
+                text: `<p>R\u00e9alisation des d\u00e9cors de plusieurs \u00e9missions t\u00e9l\u00e9vis\u00e9es diffus\u00e9es sur RTM, notamment le jeu Rawabits et l'\u00e9mission Chabab fi al Wajiha.</p><p>Collaboration avec Ali'n Productions et le sc\u00e9nographe M. Graziani bas\u00e9 en France. Le cyclorama a \u00e9t\u00e9 achemin\u00e9 depuis la France, n\u00e9cessitant une coordination logistique internationale.</p>`,
+                sidebar: {
+                    '\u00c9missions': ['Rawabits (jeu t\u00e9l\u00e9vis\u00e9)', 'Chabab fi al Wajiha'],
+                    'Collaboration': ['Ali\'n Productions', 'Sc\u00e9nographe M. Graziani (France)', 'Cyclo import\u00e9 de France']
+                },
+                gallery: ['https://picsum.photos/seed/emtv1/1400/600','https://picsum.photos/seed/emtv2/700/467','https://picsum.photos/seed/emtv3/700/467']
+            }
+        };
+
+        // Open project detail
+        function openProject(key) {
+            const data = projectData[key];
+            if (!data) return;
+
+            document.getElementById('detailHeroImg').src = data.img;
+            document.getElementById('detailHeroImg').alt = data.title;
+            document.getElementById('detailTitle').textContent = data.title;
+
+            document.getElementById('detailMeta').innerHTML = data.meta.map(m =>
+                `<div><div class="project-detail-meta-label">${m.label}</div><div class="project-detail-meta-value">${m.value}</div></div>`
+            ).join('');
+
+            document.getElementById('detailText').innerHTML = data.text;
+
+            let sidebarHtml = '';
+            for (const [title, items] of Object.entries(data.sidebar)) {
+                sidebarHtml += `<h4>${title}</h4><ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+            }
+            document.getElementById('detailSidebar').innerHTML = sidebarHtml;
+
+            document.getElementById('detailGallery').innerHTML = data.gallery.map(src =>
+                `<img src="${src}" alt="${data.title}" loading="lazy" class="gallery-img">`
+            ).join('');
+
+            // Prev/next nav
+            const idx = projectKeys.indexOf(key);
+            const prev = idx > 0 ? projectKeys[idx - 1] : null;
+            const next = idx < projectKeys.length - 1 ? projectKeys[idx + 1] : null;
+            let navHtml = '';
+            if (prev) {
+                navHtml += `<a href="#" onclick="event.preventDefault(); openProject('${prev}'); document.getElementById('projectDetail').scrollTop=0;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Projet pr\u00e9c\u00e9dent
+                </a>`;
+            } else {
+                navHtml += '<span></span>';
+            }
+            if (next) {
+                navHtml += `<a href="#" onclick="event.preventDefault(); openProject('${next}'); document.getElementById('projectDetail').scrollTop=0;">
+                    Projet suivant
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>`;
+            }
+            document.getElementById('projectNav').innerHTML = navHtml;
+
+            document.getElementById('projectDetail').classList.add('open');
+            document.getElementById('projectDetail').scrollTop = 0;
+            document.body.style.overflow = 'hidden';
+
+            // Lightbox on gallery images
+            setTimeout(() => {
+                document.querySelectorAll('.gallery-img').forEach(img => {
+                    img.addEventListener('click', () => {
+                        document.getElementById('lightboxImg').src = img.src;
+                        document.getElementById('lightbox').classList.add('open');
+                    });
+                });
+            }, 100);
+        }
+
+        projectCards.forEach(card => {
+            card.addEventListener('click', () => openProject(card.dataset.project));
+        });
+
+        // Close detail
+        document.getElementById('projectDetailClose').addEventListener('click', () => {
+            document.getElementById('projectDetail').classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        // Close lightbox
+        document.getElementById('lightbox').addEventListener('click', () => {
+            document.getElementById('lightbox').classList.remove('open');
+        });
+
+        // Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('lightbox').classList.remove('open');
+                if (document.getElementById('projectDetail').classList.contains('open')) {
+                    document.getElementById('projectDetail').classList.remove('open');
+                    document.body.style.overflow = '';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

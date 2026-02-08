@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&Agrave; propos &mdash; Coulisses &amp; Cr&eacute;ation</title>
+    <meta name="description" content="Mohamed Khatiri, CEO de Coulisses & Création. Plus de 20 ans d'expérience en scénographie, construction de décors et direction technique événementielle.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Satisfy&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Letteria Pro';
+            src: url('LetteriaPro.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --black: #1A1A1A;
+            --copper: #af4c0f;
+            --copper-light: #c45e1f;
+            --nude: #E0CFC9;
+            --nude-light: #F0E8E5;
+            --nude-pale: #F7F2F0;
+            --white: #FFFFFF;
+            --gray: #6B6B6B;
+            --gray-light: #9A9A9A;
+            --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+            --font-script: 'Letteria Pro', 'Satisfy', cursive;
+            --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-body);
+            color: var(--black);
+            background: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+        @media (max-width: 768px) { .container { padding: 0 24px; } }
+
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* ---- NAV ---- */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            z-index: 1000; padding: 12px 0;
+            background: var(--white);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+        }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { display: flex; align-items: baseline; gap: 6px; }
+        .nav-logo-img { height: 135px; width: auto; }
+        @media (max-width: 768px) { .nav-logo-img { height: 66px; } }
+        .nav-links { display: flex; gap: 36px; align-items: center; }
+        .nav-links a {
+            font-family: var(--font-body); font-size: 13px; font-weight: 500;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--black); position: relative; padding-bottom: 2px;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 0;
+            width: 0; height: 1.5px; background: var(--copper);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active::after { width: 100%; }
+        .nav-hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; padding: 8px; background: none; border: none;
+        }
+        .nav-hamburger span {
+            display: block; width: 24px; height: 1.5px;
+            background: var(--black); transition: transform 0.3s, opacity 0.3s;
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+            .nav-links.open {
+                display: flex; flex-direction: column; position: fixed;
+                top: 0; left: 0; right: 0; bottom: 0;
+                background: var(--white); justify-content: center;
+                align-items: center; gap: 32px; z-index: 999;
+            }
+            .nav-links.open a { font-size: 20px; }
+        }
+
+        /* ---- PAGE HEADER ---- */
+        .page-header {
+            padding-top: 200px; padding-bottom: 64px;
+            background: var(--nude-pale);
+        }
+        @media (max-width: 768px) { .page-header { padding-top: 140px; } }
+
+        .page-title {
+            font-family: var(--font-heading); font-weight: 700;
+            font-size: clamp(48px, 6vw, 72px);
+            letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--black); line-height: 1.1;
+        }
+        .page-title-accent {
+            display: block; font-family: var(--font-script);
+            font-weight: normal; font-size: clamp(28px, 4vw, 44px);
+            color: var(--copper); text-transform: none;
+            letter-spacing: 0; margin-top: -4px;
+        }
+
+        /* ---- INTRO / BIO ---- */
+        .bio-section { padding: 100px 0; }
+        .bio-grid {
+            display: grid; grid-template-columns: 5fr 6fr;
+            gap: 80px; align-items: center;
+        }
+        @media (max-width: 768px) {
+            .bio-grid { grid-template-columns: 1fr; gap: 48px; }
+        }
+        .bio-image { position: relative; }
+        .bio-image img {
+            width: 100%; aspect-ratio: 3/4; object-fit: cover;
+        }
+        .bio-image-accent {
+            position: absolute; top: -20px; left: -20px;
+            width: 80px; height: 80px;
+            border-left: 2px solid var(--copper);
+            border-top: 2px solid var(--copper);
+        }
+        .bio-label {
+            font-size: 11px; font-weight: 500;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--copper); margin-bottom: 20px;
+        }
+        .bio-name {
+            font-family: var(--font-heading); font-weight: 700;
+            font-size: clamp(32px, 4vw, 48px);
+            letter-spacing: 0.04em; text-transform: uppercase;
+            color: var(--black); margin-bottom: 4px; line-height: 1.1;
+        }
+        .bio-role {
+            font-family: var(--font-script); font-weight: normal;
+            font-size: clamp(20px, 2.5vw, 28px);
+            color: var(--copper); margin-bottom: 32px;
+        }
+        .bio-text {
+            font-size: 16px; line-height: 1.8;
+            color: var(--gray); font-weight: 300;
+            margin-bottom: 20px;
+        }
+        .bio-expertise {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px; margin-top: 40px; padding-top: 40px;
+            border-top: 1px solid var(--nude);
+        }
+        .expertise-item {
+            display: flex; align-items: flex-start; gap: 12px;
+        }
+        .expertise-dot {
+            width: 8px; height: 8px; background: var(--copper);
+            border-radius: 50%; margin-top: 6px; flex-shrink: 0;
+        }
+        .expertise-item span { font-size: 14px; color: var(--black); font-weight: 400; }
+
+        /* ---- TIMELINE ---- */
+        .timeline-section {
+            padding: 100px 0;
+            background: var(--nude-pale);
+        }
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        .timeline-title {
+            font-family: var(--font-heading); font-weight: 700;
+            font-size: clamp(36px, 5vw, 56px);
+            letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--black);
+        }
+        .timeline-title-accent {
+            display: block; font-family: var(--font-script);
+            font-weight: normal; font-size: clamp(24px, 3.5vw, 38px);
+            color: var(--copper); text-transform: none;
+            letter-spacing: 0; margin-top: -4px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding-left: 60px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: var(--nude);
+        }
+        @media (max-width: 768px) {
+            .timeline { padding-left: 48px; }
+            .timeline::before { left: 16px; }
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 56px;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-dot {
+            position: absolute;
+            left: -36px;
+            top: 6px;
+            width: 14px; height: 14px;
+            background: var(--copper);
+            border-radius: 50%;
+            border: 3px solid var(--nude-pale);
+            z-index: 1;
+        }
+        @media (max-width: 768px) { .timeline-dot { left: -32px; } }
+
+        .timeline-item.milestone .timeline-dot {
+            width: 18px; height: 18px;
+            top: 4px;
+            left: -38px;
+            box-shadow: 0 0 0 4px rgba(175,76,15,0.15);
+        }
+        @media (max-width: 768px) { .timeline-item.milestone .timeline-dot { left: -34px; } }
+
+        .timeline-year {
+            font-family: var(--font-heading); font-weight: 700;
+            font-size: 28px; color: var(--copper);
+            letter-spacing: 0.04em; margin-bottom: 8px;
+        }
+        .timeline-event-title {
+            font-family: var(--font-heading); font-weight: 700;
+            font-size: 20px; letter-spacing: 0.04em;
+            text-transform: uppercase; color: var(--black);
+            margin-bottom: 8px;
+        }
+        .timeline-event-text {
+            font-size: 15px; line-height: 1.7;
+            color: var(--gray); font-weight: 300;
+        }
+        .timeline-tags {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            margin-top: 12px;
+        }
+        .timeline-tag {
+            font-size: 11px; font-weight: 400;
+            letter-spacing: 0.04em; padding: 4px 10px;
+            background: var(--white); color: var(--gray);
+        }
+
+        /* ---- VALUES ---- */
+        .values-section { padding: 100px 0; }
+        .values-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 48px; margin-top: 64px;
+        }
+        @media (max-width: 768px) { .values-grid { grid-template-columns: 1fr; } }
+
+        .value-card { text-align: center; }
+        .value-number {
+            font-family: var(--font-heading); font-weight: 700;
+            font-size: 56px; color: var(--nude);
+            line-height: 1; margin-bottom: 20px;
+        }
+        .value-title {
+            font-family: var(--font-heading); font-weight: 700;
+            font-size: 20px; letter-spacing: 0.06em;
+            text-transform: uppercase; color: var(--black);
+            margin-bottom: 12px;
+        }
+        .value-text {
+            font-size: 15px; line-height: 1.7;
+            color: var(--gray); font-weight: 300;
+            max-width: 320px; margin: 0 auto;
+        }
+
+        /* ---- CTA BAND ---- */
+        .cta-band {
+            background: var(--black);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .cta-band-title {
+            font-family: var(--font-heading); font-weight: 700;
+            font-size: clamp(28px, 4vw, 44px);
+            color: var(--white); letter-spacing: 0.06em;
+            text-transform: uppercase; margin-bottom: 8px;
+        }
+        .cta-band-accent {
+            font-family: var(--font-script); font-weight: normal;
+            font-size: clamp(20px, 3vw, 30px);
+            color: var(--copper-light); display: block;
+            text-transform: none; letter-spacing: 0;
+            margin-bottom: 32px;
+        }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 10px; font-family: var(--font-body);
+            font-size: 13px; font-weight: 500;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            padding: 18px 40px; cursor: pointer;
+            transition: all 0.4s ease; border: none;
+        }
+        .btn-copper {
+            background: var(--copper); color: var(--white);
+        }
+        .btn-copper:hover { background: var(--copper-light); }
+        .btn svg { width: 14px; height: 14px; }
+
+        /* ---- FOOTER ---- */
+        .footer {
+            background: var(--black); padding: 64px 0 32px;
+        }
+        .footer-inner {
+            display: flex; justify-content: space-between;
+            align-items: flex-start; flex-wrap: wrap; gap: 40px;
+        }
+        .footer-logo-img {
+            height: 40px; width: auto;
+            filter: brightness(0) invert(1);
+        }
+        .footer-links { display: flex; gap: 32px; }
+        .footer-links a {
+            font-size: 13px; color: rgba(255,255,255,0.45);
+            letter-spacing: 0.04em; transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--copper-light); }
+        .footer-bottom {
+            margin-top: 48px; padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex; justify-content: space-between;
+            align-items: center; flex-wrap: wrap; gap: 16px;
+        }
+        .footer-copyright {
+            font-size: 12px; color: rgba(255,255,255,0.25); font-weight: 300;
+        }
+        .footer-locale {
+            font-size: 12px; color: rgba(255,255,255,0.25);
+            display: flex; gap: 16px;
+        }
+        .footer-locale a { color: rgba(255,255,255,0.4); transition: color 0.3s; }
+        .footer-locale a.active, .footer-locale a:hover { color: var(--copper-light); }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="nav-logo">
+                <img src="logo-clean.png" alt="Coulisses &amp; Cr&eacute;ation" class="nav-logo-img">
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="projets.html">Projets</a>
+                <a href="index.html#services">Services</a>
+                <a href="apropos.html" class="active">&Agrave; propos</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+            <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title reveal">
+                &Agrave; propos
+                <span class="page-title-accent">de Coulisses &amp; Cr&eacute;ation</span>
+            </h1>
+        </div>
+    </section>
+
+    <!-- BIO -->
+    <section class="bio-section">
+        <div class="container">
+            <div class="bio-grid">
+                <div class="bio-image reveal">
+                    <div class="bio-image-accent"></div>
+                    <img src="https://picsum.photos/seed/portrait-mk/600/800" alt="Mohamed Khatiri">
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="bio-label">Fondateur &amp; CEO</div>
+                    <h2 class="bio-name">Mohamed Khatiri</h2>
+                    <div class="bio-role">Coulisses &amp; Cr&eacute;ation</div>
+                    <p class="bio-text">
+                        Entrepreneur depuis 1991, Mohamed Khatiri a fond&eacute; trois entreprises en France (Atelier d'&Icirc;le de France, ABS, Artisans Associ&eacute;s) avant de s'installer &agrave; Casablanca en 2003 pour cr&eacute;er Id&eacute;ale Style, sp&eacute;cialis&eacute;e en agencement, am&eacute;nagement et d&eacute;coration.
+                    </p>
+                    <p class="bio-text">
+                        Fort de cette exp&eacute;rience, il d&eacute;veloppe un p&ocirc;le &eacute;v&eacute;nementiel et devient le constructeur de d&eacute;cors de r&eacute;f&eacute;rence pour les plus grands &eacute;v&eacute;nements du Royaume : Festival Mawazine, Festival International du Film de Marrakech, COP 22, Forum &Eacute;conomique Mondial de Davos.
+                    </p>
+                    <p class="bio-text">
+                        La construction de d&eacute;cors avec les sp&eacute;cificit&eacute;s de chacun de ses m&eacute;tiers &mdash; peinture, menuiserie, serrurerie, textile &mdash; est la base du savoir-faire de l'entreprise. Ses valeurs : <em>Respect, Qualit&eacute;, Performance, Rigueur, Confiance et Innovation</em>.
+                    </p>
+                    <div class="bio-expertise">
+                        <div class="expertise-item">
+                            <div class="expertise-dot"></div>
+                            <span>Construction de d&eacute;cors</span>
+                        </div>
+                        <div class="expertise-item">
+                            <div class="expertise-dot"></div>
+                            <span>Agencement &amp; am&eacute;nagement</span>
+                        </div>
+                        <div class="expertise-item">
+                            <div class="expertise-dot"></div>
+                            <span>Menuiserie &amp; peinture</span>
+                        </div>
+                        <div class="expertise-item">
+                            <div class="expertise-dot"></div>
+                            <span>Serrurerie &amp; textile</span>
+                        </div>
+                        <div class="expertise-item">
+                            <div class="expertise-dot"></div>
+                            <span>Technique &eacute;v&eacute;nementielle</span>
+                        </div>
+                        <div class="expertise-item">
+                            <div class="expertise-dot"></div>
+                            <span>Logistique &amp; coordination</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="timeline-header reveal">
+                <div class="timeline-title">
+                    Parcours
+                    <span class="timeline-title-accent">30 ans d'exp&eacute;rience</span>
+                </div>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1991</div>
+                    <div class="timeline-event-title">Atelier d'&Icirc;le de France</div>
+                    <div class="timeline-event-text">Premi&egrave;re entreprise en France. Mohamed se lance dans le b&acirc;timent et l'artisanat en r&eacute;gion parisienne.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">France</span>
+                        <span class="timeline-tag">B&acirc;timent</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1995</div>
+                    <div class="timeline-event-title">ABS &mdash; Allo B&acirc;timents Services</div>
+                    <div class="timeline-event-text">Cr&eacute;ation et g&eacute;rance d'une nouvelle entreprise sp&eacute;cialis&eacute;e dans les services du b&acirc;timent en France.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">France</span>
+                        <span class="timeline-tag">Services</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1997</div>
+                    <div class="timeline-event-title">Artisans Associ&eacute;s</div>
+                    <div class="timeline-event-text">Troisi&egrave;me entreprise en France, f&eacute;d&eacute;rant un r&eacute;seau d'artisans qualifi&eacute;s. Une exp&eacute;rience qui forge la m&eacute;thode de coordination d'&eacute;quipes qui deviendra sa marque de fabrique.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">France</span>
+                        <span class="timeline-tag">Artisanat</span>
+                        <span class="timeline-tag">Coordination</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item milestone reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2003</div>
+                    <div class="timeline-event-title">Retour au Maroc &mdash; Cr&eacute;ation d'Id&eacute;ale Style</div>
+                    <div class="timeline-event-text">Installation &agrave; Casablanca et cr&eacute;ation de la soci&eacute;t&eacute; Id&eacute;ale Style. D&eacute;but de l'activit&eacute; de construction de d&eacute;cors pour l'&eacute;v&eacute;nementiel et la t&eacute;l&eacute;vision au Maroc.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">Casablanca</span>
+                        <span class="timeline-tag">Id&eacute;ale Style</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2007</div>
+                    <div class="timeline-event-title">Assises du Tourisme &mdash; F&egrave;s</div>
+                    <div class="timeline-event-text">Am&eacute;nagement de la place Bab Boujloud sur plus de 1 000 m&sup2; pour une exposition multith&eacute;matique. Construction de grands murs de s&eacute;paration, d'int&eacute;gration d'objets, et d'un d&eacute;cor repr&eacute;sentant l'habitat et un sauna Beldi.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">F&egrave;s</span>
+                        <span class="timeline-tag">Tourisme</span>
+                        <span class="timeline-tag">1 000 m&sup2;</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item milestone reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2009</div>
+                    <div class="timeline-event-title">Forum &Eacute;conomique Mondial de Davos</div>
+                    <div class="timeline-event-text">Le Maroc organise la soir&eacute;e de cl&ocirc;ture du Forum de Davos. R&eacute;alisation de l'ensemble des d&eacute;cors sur 2 500 m&sup2; en collaboration avec Publicis Live. Coordination de la fabrication au Maroc et du montage en Suisse, avec des contraintes s&eacute;curitaires li&eacute;es &agrave; la pr&eacute;sence de chefs d'&Eacute;tat.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">Davos</span>
+                        <span class="timeline-tag">Publicis Live</span>
+                        <span class="timeline-tag">2 500 m&sup2;</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2009</div>
+                    <div class="timeline-event-title">Tourn&eacute;e ONMT &mdash; 6 pays europ&eacute;ens</div>
+                    <div class="timeline-event-text">R&eacute;alisation d'un d&eacute;cor pour chacun des six pays de la tourn&eacute;e de l'Office National du Tourisme : France, Belgique, Angleterre, Espagne, Allemagne et Italie. Une &eacute;quipe mobilis&eacute;e dans chaque pays, le tout livr&eacute; en 2 semaines.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">ONMT</span>
+                        <span class="timeline-tag">6 pays</span>
+                        <span class="timeline-tag">2 semaines</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-event-title">Candidature CAN &mdash; Mur itin&eacute;rant</div>
+                    <div class="timeline-event-text">Construction d'un mur itin&eacute;rant pour la candidature du Maroc &agrave; la Coupe d'Afrique des Nations. Chaque citoyen pouvait y apposer son empreinte lors d'une tourn&eacute;e des grandes villes. Conception, r&eacute;alisation et logistique en 4 jours.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">CAN</span>
+                        <span class="timeline-tag">Itin&eacute;rant</span>
+                        <span class="timeline-tag">4 jours</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item milestone reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2011</div>
+                    <div class="timeline-event-title">Festival Mawazine &amp; FIFM</div>
+                    <div class="timeline-event-text">D&eacute;but de collaborations durables avec le Festival Mawazine (d&eacute;cors sc&eacute;niques et palissades de s&eacute;curit&eacute; pour les 4 sc&egrave;nes principales) et le Festival International du Film de Marrakech (d&eacute;cors sur 7 sites dont Jemaa el-Fna et le Palais des Congr&egrave;s). Des partenariats qui durent encore aujourd'hui.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">Mawazine</span>
+                        <span class="timeline-tag">FIFM</span>
+                        <span class="timeline-tag">Depuis 2011</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2011</div>
+                    <div class="timeline-event-title">Inauguration Al Mazar &mdash; Marrakech</div>
+                    <div class="timeline-event-text">R&eacute;alisation de chars th&eacute;matiques pour la parade g&eacute;ante d'inauguration du centre commercial Al Mazar. Un d&eacute;fi en mati&egrave;re de s&eacute;curit&eacute; des performers, de solidit&eacute; des structures et de r&eacute;alisation en polystyr&egrave;ne et trompe-l'&oelig;il.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">Marrakech</span>
+                        <span class="timeline-tag">Parade</span>
+                        <span class="timeline-tag">Chars</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item milestone reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2016</div>
+                    <div class="timeline-event-title">COP 22 &mdash; Marrakech</div>
+                    <div class="timeline-event-text">Fabrication de pavillons en zone internationale (Indon&eacute;sie et Tha&iuml;lande) pour la 22&egrave;me Conf&eacute;rence des Nations Unies sur le climat, en pr&eacute;sence de dirigeants du monde entier.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">COP 22</span>
+                        <span class="timeline-tag">ONU</span>
+                        <span class="timeline-tag">International</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">Aujourd'hui</div>
+                    <div class="timeline-event-title">Coulisses &amp; Cr&eacute;ation</div>
+                    <div class="timeline-event-text">Plus de 30 ans d'exp&eacute;rience entre la France et le Maroc. Festivals, plateaux TV, stands, &eacute;v&eacute;nements corporate &mdash; chaque projet est une nouvelle aventure technique et cr&eacute;ative.</div>
+                    <div class="timeline-tags">
+                        <span class="timeline-tag">Casablanca</span>
+                        <span class="timeline-tag">+150 projets</span>
+                        <span class="timeline-tag">12 pays</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values-section">
+        <div class="container">
+            <div class="timeline-header reveal">
+                <div class="timeline-title">
+                    Nos valeurs
+                    <span class="timeline-title-accent">ce qui nous guide</span>
+                </div>
+            </div>
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <div class="value-number">01</div>
+                    <div class="value-title">&Eacute;coute</div>
+                    <div class="value-text">Au d&eacute;part de tout projet, nos &eacute;quipes sont form&eacute;es &agrave; une &eacute;coute de qualit&eacute;. Le client exprime ses besoins, ses envies, ses contraintes &mdash; et nous transformons ce projet virtuel en r&eacute;alit&eacute;.</div>
+                </div>
+                <div class="value-card reveal reveal-delay-1">
+                    <div class="value-number">02</div>
+                    <div class="value-title">Adaptabilit&eacute;</div>
+                    <div class="value-text">Notre soci&eacute;t&eacute; est structur&eacute;e pour s'adapter &agrave; toutes formes de projets. En partenariat avec des entreprises s&eacute;lectionn&eacute;es avec la plus grande rigueur, nous ne sommes jamais pris au d&eacute;pourvu.</div>
+                </div>
+                <div class="value-card reveal reveal-delay-2">
+                    <div class="value-number">03</div>
+                    <div class="value-title">Ma&icirc;trise</div>
+                    <div class="value-text">Ma&icirc;trise des d&eacute;lais, ma&icirc;trise des comp&eacute;tences. Coordonner toutes ces comp&eacute;tences et engager notre responsabilit&eacute; pour un r&eacute;sultat optimal &mdash; c'est l'expression de notre professionnalisme.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+        <div class="container reveal">
+            <div class="cta-band-title">
+                Un projet en t&ecirc;te ?
+                <span class="cta-band-accent">Parlons-en</span>
+            </div>
+            <a href="index.html#contact" class="btn btn-copper">
+                Nous contacter
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <img src="logo-clean.png" alt="Coulisses &amp; Cr&eacute;ation" class="footer-logo-img">
+                </div>
+                <div class="footer-links">
+                    <a href="projets.html">Projets</a>
+                    <a href="apropos.html">&Agrave; propos</a>
+                    <a href="index.html#services">Services</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-copyright">&copy; 2026 Coulisses &amp; Cr&eacute;ation. Tous droits r&eacute;serv&eacute;s.</div>
+                <div class="footer-locale">
+                    <a href="#" class="active">FR</a>
+                    <a href="#">EN</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+    </script>
+</body>
+</html>
