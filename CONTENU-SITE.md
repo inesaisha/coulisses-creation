@@ -103,7 +103,7 @@ Logos affichés :
 13. ONMT
 14. FEA
 
-**Note sous les logos :** … et bien d'autres depuis 2003
+**Note sous les logos :** … et bien d'autres depuis 2006
 
 ---
 
@@ -314,7 +314,7 @@ Réalisation d'un décor pour chacun des six pays de la tournée de l'Office Nat
 Construction d'un mur itinérant pour la candidature du Maroc à la CAN. Conception, réalisation et logistique en 4 jours.
 
 **2011 — Festival Mawazine & FIFM** *(jalon important)*
-Début de collaborations durables avec Mawazine (4 scènes principales) et le FIFM (7 sites). Des partenariats qui durent encore aujourd'hui.
+Début de collaborations durables avec Mawazine (4 scènes principales) et le FIFM. Des partenariats qui durent encore aujourd'hui.
 
 **2011 — Inauguration Al Mazar — Marrakech**
 Réalisation de chars thématiques pour la parade géante d'inauguration du centre commercial Al Mazar.
@@ -323,7 +323,7 @@ Réalisation de chars thématiques pour la parade géante d'inauguration du cent
 Fabrication de pavillons en zone internationale pour la 22ème Conférence des Nations Unies sur le climat.
 
 **Aujourd'hui — Coulisses & Création**
-Plus de 30 ans d'expérience entre la France et le Maroc. Festivals, plateaux TV, stands, événements corporate — chaque projet est une nouvelle aventure technique et créative.
+Plus de 25 ans d'expérience entre la France et le Maroc. Festivals, plateaux TV, stands, événements corporate — chaque projet est une nouvelle aventure technique et créative.
 
 ---
 
